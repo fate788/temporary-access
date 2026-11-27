@@ -117,7 +117,7 @@ function showEntry(error) {
   if (login) {
     $("entry").innerHTML = `<section class="panel entry-card">
       <span class="category-icon">${icon("shield")}</span><h1>登录临时权限工作台</h1><p>使用团队账号申请资源，或处理分配给你的审批。</p>
-      <form id="login-form"><label class="form-field">团队账号<input name="id" required maxlength="120" autocomplete="username"></label>
+      <form id="login-form" method="post"><label class="form-field">团队账号<input name="id" required maxlength="120" autocomplete="username"></label>
         <label class="form-field">密码<input type="password" name="password" required maxlength="256" autocomplete="current-password"></label>
         <p class="form-error" role="alert" hidden></p><button type="submit" class="btn primary">登录${icon("arrow")}</button>
       </form></section>`;
@@ -470,13 +470,14 @@ async function submitForm(form) {
   const submit = form.querySelector('[type="submit"]');
   submit.disabled = true;
   form.querySelector(".form-error").hidden = true;
+  const formId=form.getAttribute("id");
   try {
-    if (form.id==="login-form") {
+    if (formId==="login-form") {
       const data = new FormData(form);
       state.session=await post("/api/login",{id:data.get("id").trim(),password:data.get("password")});
       state.workspace=null;
       await loadWorkspace();
-    } else if (form.id==="request-form") {
+    } else if (formId==="request-form") {
       const reason=form.elements.reason.value.trim();
       if (reason.length<4) throw new Error("请填写至少 4 个字的使用原因。");
       const value=form.querySelector('[data-picker="minutes"]').dataset.value;
@@ -587,7 +588,7 @@ document.querySelectorAll("[data-icon]").forEach(element=>{
   element.setAttribute("aria-hidden","true");
 });
 document.addEventListener("submit",event=>{
-  if (["login-form","request-form","decision-form"].includes(event.target.id)) {
+  if (["login-form","request-form","decision-form"].includes(event.target.getAttribute("id"))) {
     event.preventDefault();
     submitForm(event.target);
   }
