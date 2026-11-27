@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1a2032">
+  <title>临时权限工作台</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳至内容</a>
+  <div class="shell" id="shell" hidden>
+    <aside class="sidebar" aria-label="工作区">
+      <a class="wordmark" href="#home">
+        <span class="brand-icon" data-icon="shield"></span><span>临时权限工作台<small>访问管理</small></span>
+      </a>
+      <nav id="navigation" aria-label="工作区导航"></nav>
+      <div class="sidebar-footer">
+        <div class="session-card" id="actor"></div>
+        <button class="sidebar-action" id="logout" type="button" hidden>退出登录</button>
+        <a class="source-link" href="https://github.com/fate788/temporary-access" target="_blank" rel="noopener">项目源码 <span aria-hidden="true">↗</span></a>
+      </div>
+    </aside>
+    <div class="workspace">
+      <header class="topbar">
+        <div class="breadcrumbs"><span>访问管理</span><span aria-hidden="true">/</span><b id="breadcrumb">工作台</b></div>
+        <div class="top-actions" id="top-actions"></div>
+      </header>
+      <main class="page" id="main" tabindex="-1" aria-busy="true"></main>
+    </div>
+  </div>
+  <main class="entry" id="entry" tabindex="-1" aria-live="polite"><p>正在打开临时权限工作台…</p></main>
+  <dialog id="modal" aria-labelledby="modal-title">
+    <div id="modal-content"></div>
+  </dialog>
+  <div id="message" class="notice" role="status" hidden></div>
+  <noscript><div class="entry">请启用 JavaScript 后打开工作台。</div></noscript>
+</body>
+</html>

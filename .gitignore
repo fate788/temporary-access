@@ -1,0 +1,11 @@
+/data/
+/dist/
+/node_modules/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+.env
+team.local.json

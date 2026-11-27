@@ -1,0 +1,24 @@
+{
+  "users": [
+    {"id":"operator","name":"运营同事","role":"employee","department":"运营组","passwordEnv":"ACCESS_OPERATOR_PASSWORD"},
+    {"id":"owner","name":"资源负责人","role":"approver","department":"数据平台","passwordEnv":"ACCESS_OWNER_PASSWORD"},
+    {"id":"audit","name":"审计员","role":"auditor","department":"内控组","passwordEnv":"ACCESS_AUDIT_PASSWORD"}
+  ],
+  "resources": [
+    {
+      "id":"capacity-report",
+      "name":"供应计划周报",
+      "category":"供应链",
+      "department":"数据平台",
+      "summary":"区域供货计划汇总，用于短期复核。",
+      "maxMinutes":60,
+      "approverIds":["owner"],
+      "requesterIds":["operator"],
+      "report":{
+        "period":"示例周报",
+        "columns":["区域","计划供货量","已确认量"],
+        "rows":[["华北",1200,1137],["华东",800,760]]
+      }
+    }
+  ]
+}
